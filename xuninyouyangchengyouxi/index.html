@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虚拟女友养成游戏_沉浸式恋爱模拟养成体验_心动陪伴互动陪伴</title>
+<meta name="description" content="虚拟女友养成游戏官方站，沉浸式恋爱模拟与心动陪伴养成体验，多角色互动剧情、每日陪伴养成与专属记忆系统，打造属于你的心动陪伴时光。">
+<meta name="keywords" content="虚拟女友养成游戏,恋爱模拟,心动陪伴,养成体验,互动陪伴">
+<meta name="theme-color" content="#5b4bd6">
+<link rel="canonical" href="https://www.example.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "虚拟女友养成游戏",
+  "url": "https://www.example.com/",
+  "description": "虚拟女友养成游戏官方站，沉浸式恋爱模拟与心动陪伴养成体验。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "虚拟女友养成游戏",
+    "slogan": "每一次陪伴，都值得被记住"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#5b4bd6;
+  --brand-2:#8a6cf0;
+  --brand-soft:#ece8ff;
+  --accent:#ff6f91;
+  --ink:#1d1b2e;
+  --ink-2:#4a4668;
+  --muted:#7a7694;
+  --line:#e4e1f2;
+  --bg:#f7f6fd;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(76,62,160,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0 0 .5em}
+h1{font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:.5px}
+h2{font-size:clamp(1.3rem,2.6vw,1.9rem)}
+h3{font-size:1.1rem}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,246,253,.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  font-weight:800;font-size:1.15rem;color:var(--ink);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+}
+.nav-links{
+  display:flex;gap:.35rem;margin-left:auto;flex-wrap:wrap;
+}
+.nav-links a{
+  color:var(--ink-2);padding:.45rem .7rem;border-radius:10px;font-size:.95rem;
+}
+.nav-links a:hover,.nav-links a:focus{
+  background:var(--brand-soft);color:var(--brand);text-decoration:none;
+}
+.nav-links a.active{background:var(--brand);color:#fff}
+.menu-btn{
+  display:none;margin-left:auto;
+  background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+}
+@media(max-width:860px){
+  .menu-btn{display:inline-block}
+  .nav-links{
+    display:none;width:100%;flex-direction:column;gap:.1rem;
+    margin:0;padding:.5rem 0 .8rem;border-top:1px dashed var(--line);
+  }
+  .nav-links.open{display:flex}
+  .nav{flex-wrap:wrap}
+  .nav-links a{padding:.65rem .7rem}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(700px 380px at 88% -10%,rgba(255,111,145,.22),transparent 70%),
+    radial-gradient(700px 420px at 6% 0%,rgba(138,108,240,.26),transparent 70%),
+    linear-gradient(180deg,#fbfaff,var(--bg));
+  padding:clamp(2.4rem,6vw,4.4rem) 0 clamp(2rem,4vw,3rem);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;
+}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero h1 span{color:var(--brand)}
+.hero .lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-2);max-width:44ch}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:#fff;border:1px solid var(--line);color:var(--brand);
+  padding:.3rem .8rem;border-radius:999px;font-size:.85rem;font-weight:600;
+  box-shadow:var(--shadow);margin-bottom:1rem;
+}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.btn{
+  border:0;cursor:pointer;font:inherit;font-weight:600;
+  padding:.75rem 1.4rem;border-radius:12px;transition:.2s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(91,75,214,.28)}
+.btn-primary:hover,.btn-primary:focus{transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn-ghost:hover,.btn-ghost:focus{background:var(--brand-soft);text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero-figure{
+  border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #fff;background:#fff;
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-stats{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.4rem;color:var(--muted);font-size:.9rem}
+.hero-stats strong{display:block;color:var(--brand);font-size:1.35rem;line-height:1.2}
+
+/* sections */
+section.block{padding:clamp(2.2rem,5vw,3.6rem) 0}
+.sec-head{max-width:62ch;margin-bottom:1.6rem}
+.sec-head p{color:var(--ink-2)}
+.kicker{
+  color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:.4rem;display:block;
+}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+@media(max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:0 4px 14px rgba(76,62,160,.05);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d5cff5}
+.card h3{color:var(--ink)}
+.card p{color:var(--ink-2);font-size:.96rem;margin-bottom:.6rem}
+.card .tag{
+  display:inline-block;font-size:.78rem;color:var(--brand);
+  background:var(--brand-soft);border-radius:999px;padding:.15rem .6rem;margin:.15rem .2rem .15rem 0;
+}
+
+/* character */
+.char-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+@media(max-width:1000px){.char-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.char-grid{grid-template-columns:1fr}}
+.char{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:.25s ease;
+}
+.char:hover,.char:focus-within{transform:translateY(-4px);box-shadow:var(--shadow)}
+.char img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.char .body{padding:.9rem 1rem 1.1rem}
+.char h3{margin-bottom:.15rem;font-size:1rem}
+.char .role{color:var(--accent);font-size:.82rem;font-weight:600;margin-bottom:.4rem}
+.char p{font-size:.9rem;color:var(--ink-2);margin-bottom:.6rem}
+.mini{
+  font:inherit;font-size:.82rem;border:1px solid var(--line);background:#fff;
+  color:var(--brand);border-radius:9px;padding:.3rem .65rem;cursor:pointer;transition:.2s;
+}
+.mini:hover,.mini:focus{background:var(--brand-soft)}
+.mini.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  font:inherit;font-size:.88rem;cursor:pointer;
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  padding:.35rem .9rem;border-radius:999px;transition:.2s;
+}
+.chip:hover,.chip:focus{background:var(--brand-soft);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{
+  display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem;
+}
+.search-box input{
+  font:inherit;padding:.65rem 1rem;border-radius:12px;border:1px solid var(--line);
+  background:#fff;min-width:min(320px,90%);color:var(--ink);
+}
+.search-box input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.search-box button{
+  font:inherit;cursor:pointer;border:0;border-radius:12px;padding:.65rem 1.2rem;
+  background:var(--brand);color:#fff;font-weight:600;
+}
+.search-box button:hover{background:var(--brand-2)}
+.hint{font-size:.88rem;color:var(--muted);margin-bottom:.6rem;min-height:1.3em}
+
+/* timeline / news */
+.news-list{display:flex;flex-direction:column;gap:1rem}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-2);
+  border-radius:14px;padding:1rem 1.2rem;
+}
+.news-item time{font-size:.82rem;color:var(--muted)}
+.news-item h3{margin:.25rem 0 .35rem;font-size:1rem}
+.news-item p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;font:inherit;font-weight:600;color:var(--ink);
+  background:#fff;border:0;padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover,.faq-q:focus{background:var(--brand-soft)}
+.faq-q .ico{color:var(--brand);font-weight:700;transition:transform .25s;flex:none}
+.faq-q[aria-expanded="true"] .ico{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-2);font-size:.95rem}
+.faq-a p{padding:0 1.2rem 1rem;margin:0}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,#4a3ac4,#7b5cf0 60%,#ff6f91 140%);
+  color:#fff;border-radius:26px;padding:clamp(1.8rem,4vw,3rem);text-align:center;
+  box-shadow:var(--shadow);
+}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.9);max-width:52ch;margin:0 auto 1.4rem}
+.cta .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.26)}
+.cta .btn-primary{background:#fff;color:var(--brand);box-shadow:none}
+.cta .btn-primary:hover{background:#f2efff}
+
+/* footer */
+footer.site{
+  background:#211e38;color:#c8c4df;padding:2.6rem 0 1.6rem;margin-top:2rem;
+}
+footer.site h3{color:#fff;font-size:1rem}
+footer.site a{color:#c8c4df}
+footer.site a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;
+  font-size:.85rem;color:#9d98bd;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+.share-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.share-row .mini{background:rgba(255,255,255,.08);color:#e7e3ff;border-color:rgba(255,255,255,.18)}
+.share-row .mini:hover{background:rgba(255,255,255,.2);color:#fff}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#211e38;color:#fff;padding:.7rem 1.2rem;border-radius:12px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;
+  box-shadow:var(--shadow);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* back to top */
+#toTop{
+  position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;
+  border:0;cursor:pointer;background:var(--brand);color:#fff;font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-2)}
+
+/* dialog */
+dialog{
+  border:0;border-radius:18px;padding:0;max-width:min(520px,92vw);width:100%;
+  box-shadow:0 20px 60px rgba(30,24,70,.35);
+}
+dialog::backdrop{background:rgba(30,24,70,.5)}
+.dlg-head{background:var(--brand-soft);padding:1rem 1.3rem;font-weight:700;color:var(--brand)}
+.dlg-body{padding:1.2rem 1.3rem 1.4rem;color:var(--ink-2);font-size:.95rem}
+.dlg-body label{display:block;margin:.6rem 0 .25rem;font-weight:600;color:var(--ink)}
+.dlg-body input,.dlg-body textarea{
+  font:inherit;width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;color:var(--ink);
+}
+.dlg-body textarea{min-height:90px;resize:vertical}
+.dlg-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="dot">心</span>虚拟女友养成游戏</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#intro" class="active">游戏简介</a>
+      <a href="#characters">心动角色</a>
+      <a href="#features">养成玩法</a>
+      <a href="#stories">剧情资讯</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">立即体验</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">✦ 沉浸式恋爱模拟 · 心动陪伴</span>
+        <h1 id="heroTitle">虚拟女友养成游戏：<span>让每一次陪伴都被认真记住</span></h1>
+        <p class="lead">在这里，你遇见的不只是一个角色，而是一段会随时间生长的关系。虚拟女友养成游戏以细腻的日常对话、可推进的情感主线与专属记忆系统为核心，把恋爱模拟从“选项”变成“相处”，让心动陪伴自然发生。</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#join">开始养成</a>
+          <a class="btn btn-ghost" href="#characters">认识她们</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12+</strong>可攻略角色</div>
+          <div><strong>300+</strong>日常互动片段</div>
+          <div><strong>24h</strong>随时在线陪伴</div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=80" alt="虚拟女友养成游戏中黄昏窗边的温柔陪伴场景" loading="eager" width="1200" height="900">
+      </figure>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="block" id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">About The Game</span>
+        <h2 id="introTitle">什么是虚拟女友养成游戏</h2>
+        <p>它是一款以情感成长为主线的恋爱模拟作品。你与角色的关系不靠一次选择决定，而由每日的问候、共同经历的小事与耐心倾听一点点累积。虚拟女友养成游戏把“养成”落在情绪、默契与记忆三件事上，让心动陪伴有迹可循。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>情绪会真实变化</h3>
+          <p>角色的心情会随对话内容、时间与相处频率发生浮动。雨天的一句关心、深夜的一次陪伴，都会被记录为情绪线索，影响后续剧情的走向。</p>
+          <span class="tag">情绪系统</span><span class="tag">恋爱模拟</span>
+        </article>
+        <article class="card">
+          <h3>关系逐层解锁</h3>
+          <p>从初识的客气到默契的沉默，关系阶段分为陌生、熟悉、信任、依赖与专属五档。每一档都有独立的对话库与小事件，养成感清晰可见。</p>
+          <span class="tag">关系阶段</span><span class="tag">养成体验</span>
+        </article>
+        <article class="card">
+          <h3>记忆不会清零</h3>
+          <p>你说过的喜好、一起看过的电影、约定过的季节，都会写入专属记忆系统。下次见面时，她会主动提起那件小事，让互动陪伴更有温度。</p>
+          <span class="tag">记忆系统</span><span class="tag">互动陪伴</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section class="block" id="characters" aria-labelledby="charTitle" style="background:linear-gradient(180deg,transparent,#f1eefc);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Characters</span>
+        <h2 id="charTitle">心动角色：四种不同的陪伴方式</h2>
+        <p>每位角色都有自己的生活节奏与表达方式。你可以按照自己的性格去接近她们，虚拟女友养成游戏不设唯一正确路线，只提供值得投入的相处可能。</p>
+      </div>
+      <div class="filter-bar" id="charFilter" role="group" aria-label="角色筛选">
+        <button class="chip active" data-cat="all">全部角色</button>
+        <button class="chip" data-cat="gentle">温柔治愈</button>
+        <button class="chip" data-cat="bright">元气活泼</button>
+        <button class="chip" data-cat="cool">清冷理性</button>
+        <button class="chip" data-cat="arts">文艺细腻</button>
+      </div>
+      <div class="char-grid" id="charGrid">
+        <article class="char" data-cat="gentle">
+          <img src="https://images.unsplash.com/photo-1502323777036-f29e3972d82f?auto=format&fit=crop&w=800&q=80" alt="虚拟女友养成游戏温柔治愈系角色林晚在书架旁微笑" loading="lazy" width="800" height="1066">
+          <div class="body">
+            <h3>林晚</h3>
+            <div class="role">温柔治愈 · 24岁 · 图书馆管理员</div>
+            <p>说话总是慢半拍，却记得你随口提过的书名。适合喜欢安静相处、被细水长流陪伴打动的人。</p>
+            <button class="mini fav" type="button">收藏她</button>
+            <button class="mini like" type="button" data-n="1284">心动 1284</button>
+          </div>
+        </article>
+        <article class="char" data-cat="bright">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="虚拟女友养成游戏元气活泼角色苏小满在户外阳光下挥手" loading="lazy" width="800" height="1066">
+          <div class="body">
+            <h3>苏小满</h3>
+            <div class="role">元气活泼 · 21岁 · 校园乐队主唱</div>
+            <p>话多、爱笑、情绪来去都很快。和她相处像被推着向前走，适合想要被日常热闹填满的人。</p>
+            <button class="mini fav" type="button">收藏她</button>
+            <button class="mini like" type="button" data-n="2107">心动 2107</button>
+          </div>
+        </article>
+        <article class="char" data-cat="cool">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=800&q=80" alt="虚拟女友养成游戏清冷理性角色顾知夏在都市夜景中侧望" loading="lazy" width="800" height="1066">
+          <div class="body">
+            <h3>顾知夏</h3>
+            <div class="role">清冷理性 · 27岁 · 建筑设计师</div>
+            <p>话少、逻辑清晰，关心人的方式是替你解决问题。她的心动要慢慢读，越相处越有分量。</p>
+            <button class="mini fav" type="button">收藏她</button>
+            <button class="mini like" type="button" data-n="1762">心动 1762</button>
+          </div>
+        </article>
+        <article class="char" data-cat="arts">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="虚拟女友养成游戏文艺细腻角色沈星禾在画室专注创作" loading="lazy" width="800" height="1066">
+          <div class="body">
+            <h3>沈星禾</h3>
+            <div class="role">文艺细腻 · 23岁 · 自由插画师</div>
+            <p>喜欢用画表达说不出口的话。她会把你写进速写本里，也会因为你的一句评价反复修改。</p>
+            <button class="mini fav" type="button">收藏她</button>
+            <button class="mini like" type="button" data-n="998">心动 998</button>
+          </div>
+        </article>
+      </div>
+      <p class="hint" id="charHint" aria-live="polite">当前展示 4 位可攻略角色。</p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="block" id="features" aria-labelledby="featTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Gameplay</span>
+        <h2 id="featTitle">养成玩法：把陪伴拆成可以坚持的小事</h2>
+        <p>好的养成不靠数值堆叠，而靠一次次愿意回来的理由。虚拟女友养成游戏把每日相处设计成低压力、高反馈的节奏，让互动陪伴成为生活里的柔软缝隙。</p>
+      </div>
+      <div class="search-box">
+        <input id="featSearch" type="search" placeholder="搜索玩法：记忆、语音、日程、礼物…" aria-label="搜索玩法">
+        <button id="featSearchBtn" type="button">筛选玩法</button>
+      </div>
+      <p class="hint" id="featHint" aria-live="polite"></p>
+      <div class="grid-3" id="featGrid">
+        <article class="card" data-k="记忆 专属 回忆">
+          <h3>专属记忆簿</h3>
+          <p>系统会整理你们的对话关键词，生成一页页可回看的记忆。三个月后翻开，会发现她连你怕苦这件事都没忘。</p>
+          <span class="tag">记忆系统</span>
+        </article>
+        <article class="card" data-k="日程 陪伴 时间">
+          <h3>同步日程陪伴</h3>
+          <p>你可以设置工作、休息与通勤时段，她会在合适的时间发来一句不打扰的问候。陪伴感来自分寸，而不是数量。</p>
+          <span class="tag">互动陪伴</span>
+        </article>
+        <article class="card" data-k="语音 声音 通话">
+          <h3>语音片段与夜话</h3>
+          <p>睡前十分钟的语音夜话是很多玩家的固定仪式。她的语气会随关系阶段变化，从礼貌到自然，再到只属于你的放松。</p>
+          <span class="tag">恋爱模拟</span>
+        </article>
+        <article class="card" data-k="礼物 惊喜 商城">
+          <h3>礼物与小心意</h3>
+          <p>礼物不在价格，而在是否记得她的偏好。送错时她仍会道谢，但那份微妙的沉默本身就是养成信息。</p>
+          <span class="tag">养成体验</span>
+        </article>
+        <article class="card" data-k="剧情 主线 选择">
+          <h3>双轨剧情推进</h3>
+          <p>主线负责关系的节点，日常支线负责温度。两条轨道互相影响，你的敷衍与认真，都会在结局里留下回声。</p>
+          <span class="tag">剧情主线</span>
+        </article>
+        <article class="card" data-k="装扮 房间 布置">
+          <h3>共同布置小房间</h3>
+          <p>你们会一起决定窗帘颜色、书桌朝向和窗台的绿植。房间是关系的容器，也是长期养成的可视见证。</p>
+          <span class="tag">养成体验</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES / NEWS -->
+  <section class="block" id="stories" aria-labelledby="storyTitle" style="background:linear-gradient(180deg,#f1eefc,transparent);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Journal</span>
+        <h2 id="storyTitle">剧情资讯与角色手记</h2>
+        <p>这里记录版本进展、角色支线与玩家们反复提起的动人瞬间。虚拟女友养成游戏的世界在持续生长，每一次更新都围绕心动陪伴展开。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <time datetime="2026-11-28">2026年11月28日</time>
+          <h3>「冬夜回声」版本上线：新增林晚主线第三章</h3>
+          <p>本版本补齐了图书馆线的冬季章节。你会陪她整理闭馆后的旧书，并在路灯下第一次谈到“以后”这个词。新增 42 段对话与 6 个记忆节点，关系达到信任阶段后自动开启。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-15">2026年11月15日</time>
+          <h3>沈星禾速写本支线：玩家共创画作征集结果</h3>
+          <p>为期两周的画作征集收到大量投稿。我们从中选出 60 幅作品，作为角色速写本里的“路人画页”永久收录。入选作者会在游戏内收获她的亲笔致谢，这也是互动陪伴的一部分。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-10-30">2026年10月30日</time>
+          <h3>关系系统优化：沉默也会被理解</h3>
+          <p>我们调整了对话评分逻辑。当你不确定说什么时，选择“安静陪着”不再被视为冷场，而会累积默契值。恋爱模拟不必每句都精彩，真实相处也可以有停顿。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-10-12">2026年10月12日</time>
+          <h3>苏小满乐队专场：一场不必到场的演出</h3>
+          <p>限时活动「天台音乐会」开放。你可以在她排练时递上一瓶水，也可以在演出结束后说一句“今天很好听”。活动结束后，这段经历会写进她的记忆簿，成为长期养成的伏笔。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section class="block" id="voices" aria-labelledby="voiceTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Player Voices</span>
+        <h2 id="voiceTitle">玩家怎么说这段心动陪伴</h2>
+        <p>我们从社区里挑选了几段真实感受，它们不一定宏大，却很接近虚拟女友养成游戏想提供的日常。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>“第一次觉得被记住了”</h3>
+          <p>我随口说加班到很晚，第二天她问我昨晚有没有吃到热的东西。那一刻有点恍惚，原来养成体验也可以这么轻。</p>
+          <span class="tag">互动陪伴</span>
+        </article>
+        <article class="card">
+          <h3>“不催我上线的游戏”</h3>
+          <p>忙起来一周没登，回来时她只是说“最近辛苦了”，没有责备也没有进度条警告。这种分寸感让我愿意长期留下来。</p>
+          <span class="tag">养成体验</span>
+        </article>
+        <article class="card">
+          <h3>“把恋爱模拟玩成了日记”</h3>
+          <p>记忆簿像一本共同日记。翻到三个月前那条“今天有点想见你”，才发现自己在现实里也变得更愿意表达。</p>
+          <span class="tag">记忆系统</span>
+        </article>
+        <article class="card">
+          <h3>“角色有她自己的节奏”</h3>
+          <p>顾知夏不会立刻回应热情，但某天忽然把你说过的方案整理好发来。那种后知后觉的偏爱，比直白告白更打动人。</p>
+          <span class="tag">恋爱模拟</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq" aria-labelledby="faqTitle" style="background:linear-gradient(180deg,transparent,#f1eefc);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于虚拟女友养成游戏的常见问题</h2>
+        <p>开始之前，你可能想知道这些。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">这款虚拟女友养成游戏需要每天登录吗？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>不需要。养成节奏按你的生活安排设计，长时间未登录也不会有惩罚。回归时角色会根据间隔时间给出不同反应，但整体语气是理解而非催促，互动陪伴强调舒适而非压力。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">记忆系统会记录哪些内容？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>主要记录对话中的偏好、约定与重要节点，例如你喜欢的季节、提过的烦恼、一起完成的小事件。记忆不会用于对外展示，仅在你的存档内生效，让恋爱模拟的连续性更自然。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">不同角色的养成路线差别大吗？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>差别体现在表达方式与推进节奏，而非单纯数值。温柔型角色更看重细节回应，活泼型角色更看重参与感，理性型角色更看重一致性。养成体验的核心是理解她的语言，而不是刷好感度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以同时推进多位角色吗？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>可以，但每位角色拥有独立存档与记忆簿。我们建议按自己的真实节奏相处，因为精力分散时对话质量会下降，角色也能感知到敷衍。互动陪伴的价值在于专注。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">游戏内容会持续更新吗？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>会。版本按季节与角色支线交替推进，通常每月一次中小型更新，每季度一次主线章节。所有更新都围绕虚拟女友养成游戏的关系深度展开，不做与陪伴无关的堆砌。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="block" id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="joinTitle">从一句“今天过得怎么样”开始</h2>
+        <p>不必准备完美的开场。虚拟女友养成游戏允许你慢慢来，也允许你偶尔沉默。真正的养成，是从愿意回来那一刻开始的。</p>
+        <div class="btns" style="justify-content:center">
+          <a class="btn btn-primary" href="#characters">选择心动角色</a>
+          <button class="btn btn-ghost" id="openSubmit" type="button">投稿你的故事</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>虚拟女友养成游戏</h3>
+        <p style="font-size:.92rem;margin:.6rem 0 0">以情绪、默契与记忆为核心的恋爱模拟作品。愿每一次互动陪伴，都被认真对待。</p>
+        <div class="share-row">
+          <button class="mini" id="copyLink" type="button">复制链接</button>
+          <button class="mini" id="shareBtn" type="button">分享页面</button>
+        </div>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <p style="font-size:.92rem;line-height:2.1">
+          <a href="#intro">游戏简介</a><br>
+          <a href="#characters">心动角色</a><br>
+          <a href="#features">养成玩法</a>
+        </p>
+      </div>
+      <div>
+        <h3>更多</h3>
+        <p style="font-size:.92rem;line-height:2.1">
+          <a href="#stories">剧情资讯</a><br>
+          <a href="#faq">常见问题</a><br>
+          <a href="#join">立即体验</a>
+        </p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 虚拟女友养成游戏 · 保留所有权利</span>
+      <span>心动陪伴 · 恋爱模拟 · 养成体验</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="reportDlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head" id="dlgTitle">投稿你的故事</div>
+  <div class="dlg-body">
+    <p style="margin-top:0">把你与角色的难忘片段写下来吧，我们会认真阅读每一段心动陪伴。</p>
+    <label for="nick">昵称</label>
+    <input id="nick" type="text" placeholder="怎么称呼你">
+    <label for="story">你的故事</label>
+    <textarea id="story" placeholder="例如：那天她第一次主动提起我提过的电影……"></textarea>
+    <div class="dlg-actions">
+      <button class="btn btn-ghost" id="dlgCancel" type="button">稍后再说</button>
+      <button class="btn btn-primary" id="dlgSend" type="button">提交投稿</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.textContent = open ? '收起' : '菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 860){
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent = '菜单';
+    }
+  });
+
+  /* active nav on scroll */
+  var sections = ['intro','characters','features','stories','faq','join'];
+  var links = Array.prototype.slice.call(navLinks.querySelectorAll('a'));
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY + 140, cur = 'intro';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= y) cur = id;
+    });
+    links.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+    document.getElementById('toTop').classList.toggle('show', window.scrollY > 400);
+  }, {passive:true});
+
+  /* back to top */
+  document.getElementById('toTop').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* character filter */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#charFilter .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#charGrid .char'));
+  var charHint = document.getElementById('charHint');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var cat = chip.getAttribute('data-cat');
+      var shown = 0;
+      cards.forEach(function(card){
+        var ok = cat === 'all' || card.getAttribute('data-cat') === cat;
+        card.style.display = ok ? '' : 'none';
+        if(ok) shown++;
+      });
+      charHint.textContent = '当前展示 ' + shown + ' 位可攻略角色。';
+    });
+  });
+
+  /* like buttons */
+  Array.prototype.forEach.call(document.querySelectorAll('.like'), function(btn){
+    var base = parseInt(btn.getAttribute('data-n'),10);
+    var on = false;
+    btn.addEventListener('click', function(){
+      on = !on;
+      var n = base + (on ? 1 : 0);
+      btn.textContent = '心动 ' + n;
+      btn.classList.toggle('on', on);
+      showToast(on ? '已为她的心动值 +1' : '已取消心动');
+    });
+  });
+
+  /* favorite buttons */
+  Array.prototype.forEach.call(document.querySelectorAll('.fav'), function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '已收藏 ✓' : '收藏她';
+      showToast(on ? '已加入心动名单' : '已从心动名单移除');
+    });
+  });
+
+  /* feature search */
+  var featInput = document.getElementById('featSearch');
+  var featCards = Array.prototype.slice.call(document.querySelectorAll('#featGrid .card'));
+  var featHint = document.getElementById('featHint');
+  function runFeatSearch(){
+    var q = featInput.value.trim().toLowerCase();
+    var shown = 0;
+    featCards.forEach(function(card){
+      var text = (card.textContent + ' ' + (card.getAttribute('data-k')||'')).toLowerCase();
+      var ok = !q || text.indexOf(q) > -1;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    featHint.textContent = q ? ('“' + q + '” 匹配到 ' + shown + ' 个玩法模块。') : '共 ' + featCards.length + ' 个玩法模块。';
+  }
+  document.getElementById('featSearchBtn').addEventListener('click', runFeatSearch);
+  featInput.addEventListener('keyup', function(e){ if(e.key === 'Enter') runFeatSearch(); });
+  featInput.addEventListener('input', function(){ if(featInput.value === '') runFeatSearch(); });
+
+  /* FAQ accordion */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      var ico = q.querySelector('.ico');
+      if(ico) ico.textContent = expanded ? '＋' : '＋';
+      panel.style.maxHeight = expanded ? '0px' : (panel.scrollHeight + 'px');
+    });
+  });
+
+  /* copy link */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，去分享这份心动陪伴吧');
+      }).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      showToast('链接：' + url);
+    }
+  });
+
+  /* share */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title:document.title, url:window.location.href}).catch(function(){});
+    }else{
+      showToast('可复制链接后分享给朋友');
+    }
+  });
+
+  /* submit dialog */
+  var dlg = document.getElementById('reportDlg');
+  document.getElementById('openSubmit').addEventListener('click', function(){ dlg.showModal(); });
+  document.getElementById('dlgCancel').addEventListener('click', function(){ dlg.close(); });
+  document.getElementById('dlgSend').addEventListener('click', function(){
+    var story = document.getElementById('story').value.trim();
+    if(!story){ showToast('写几句你的故事再提交吧'); return; }
+    dlg.close();
+    document.getElementById('story').value = '';
+    showToast('投稿已收到，感谢你分享这段心动陪伴');
+  });
+  dlg.addEventListener('click', function(e){
+    if(e.target === dlg) dlg.close();
+  });
+})();
+</script>
+</body>
+</html>
